@@ -7,8 +7,10 @@ import { FeatureIcon } from '@/components/shared/FeatureIcon';
 import { JourneyNavigation } from '@/components/shared/JourneyNavigation';
 import { communitiesCopy } from '@/lib/fed3/communities';
 import { fed3, type Locale } from '@/lib/fed3/config';
+import { initiativeInstagramUrl, initiativeSignalGroupUrl } from '@/lib/fed3/public-info';
 import { stationVideos } from '@/lib/fed3/videos';
 import { SiteLinks } from '@/components/shared/SiteLinks';
+import { CommunityMotionGraphic } from './CommunityMotionGraphic';
 import styles from './communities.module.css';
 
 const sections = ['community-tracks', 'community-journey', 'community-participation', 'community-faq'];
@@ -38,12 +40,56 @@ export function CommunitiesPage({ locale }: { locale: Locale }) {
           <h1 id="communities-heading">{c.title[0]}<br /><span>{c.title[1]}</span></h1>
           <p className={styles.lead}>{c.lead}</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#community-individuals">{c.individual}<DirectionalArrow /></a>
-            <a className={styles.secondary} href="#community-organizations">{c.organization}<DirectionalArrow /></a>
+            <a className={styles.primary} href={initiativeSignalGroupUrl} target="_blank" rel="noopener noreferrer" data-signal-join>
+              {c.joinSignalNow} <span aria-hidden="true">↗</span>
+            </a>
+            <a className={styles.secondary} href="#community-groups">
+              {c.moveGroupAction}<DirectionalArrow />
+            </a>
+            <a className={styles.instaPill} href={initiativeInstagramUrl} target="_blank" rel="noopener noreferrer">
+              <bdi>{c.instagramAction}</bdi> <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div className={styles.heroVisual}>
           <StationVideo source={stationVideos.communities} locale={locale} title={c.videoDescription} />
+        </div>
+      </section>
+
+      <section className={styles.factsSection} aria-labelledby="community-facts-heading" data-community-facts>
+        <div className={styles.factsHead}>
+          <h2 id="community-facts-heading">{c.factsTitle}</h2>
+          <p>{c.factsLead}</p>
+        </div>
+        <div className={styles.factsGrid}>
+          {c.facts.map(item => (
+            <article key={item.title} className={styles.factCard}>
+              <div className={styles.factTop}>
+                <strong className={styles.factValue}><bdi dir="ltr">{item.value}</bdi></strong>
+                <span className={styles.factBadge}>{item.badge}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <CommunityMotionGraphic locale={locale} />
+
+      <section id="community-groups" className={styles.groupsPitch} aria-labelledby="community-groups-heading">
+        <div className={styles.factsHead}>
+          <h2 id="community-groups-heading">{c.groupsPitchTitle}</h2>
+          <p>{c.groupsPitchLead}</p>
+        </div>
+        <div className={styles.pitchGrid}>
+          {c.groupsPitch.map(card => (
+            <article key={card.title} className={styles.pitchCard}>
+              <span className={styles.pitchTag}>{card.tag}</span>
+              <h3>{card.title}</h3>
+              <p>{card.detail}</p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -87,6 +133,30 @@ export function CommunitiesPage({ locale }: { locale: Locale }) {
       <section id="community-participation" className={styles.participation} aria-labelledby="community-participation-heading">
         <p className={styles.sectionLabel}><bdi>03</bdi>{c.nav[2]}</p>
         <h2 id="community-participation-heading">{c.participationTitle}</h2>
+
+        <div className={styles.liveSignalCard} data-live-signal>
+          <div className={styles.liveSignalBody}>
+            <span className={styles.liveSignalBadge}><i aria-hidden="true" />{c.liveSignal.badge}</span>
+            <h3>{c.liveSignal.title}</h3>
+            <p className={styles.liveAudience}>{c.liveSignal.audience}</p>
+            <p>{c.liveSignal.description}</p>
+            <div className={styles.liveSignalActions}>
+              <a href={initiativeSignalGroupUrl} target="_blank" rel="noopener noreferrer" className={styles.liveJoinBtn}>
+                {c.liveSignal.cta} <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://signal.org/download/" target="_blank" rel="noopener noreferrer" className={styles.liveDownloadLink}>
+                {c.liveSignal.downloadHint} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div className={styles.liveSignalSteps}>
+            <strong>{c.liveSignal.stepsTitle}</strong>
+            <ol>
+              {c.liveSignal.steps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+        </div>
+
         <aside className={styles.registration}><span><i aria-hidden="true" />{c.registration}</span><p>{c.registrationDetail}</p><Link className={styles.trackLink} href={routes.contact}>{c.contactAction}<DirectionalArrow /></Link></aside>
         <div className={styles.participationGrid}>
           <article id="community-individuals" className={styles.participationCard}>

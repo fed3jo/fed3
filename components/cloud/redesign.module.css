@@ -7,6 +7,9 @@
 .overview,.flowSection,.stepsSection,.requirements,.daily,.readiness{padding-top:clamp(50px,7vw,88px)}
 .sectionHead{display:flex;align-items:start;justify-content:space-between;gap:24px 55px;margin-bottom:28px}
 .sectionHead h2{margin:0;font-size:clamp(28px,3.4vw,45px);font-weight:500;letter-spacing:-.035em;line-height:1.4}
+.overviewMark{background:#ffe3c4;color:var(--navy);padding:0 7px;border-radius:7px}
+.replacesStrip{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.replacePill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#efe5f3;color:#562474;border:1px solid rgba(86,36,116,.18)}
 .sectionHead>p{max-width:420px;margin:0;font-size:14px;line-height:1.95;color:#4e5966}
 .serviceLayout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(18px,3vw,36px);background:#faf8f3;border:1px solid #06275920;border-radius:22px}
 .serviceLayout figure{margin:0}

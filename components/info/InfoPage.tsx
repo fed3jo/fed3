@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { fed3, type Locale } from '@/lib/fed3/config';
 import { infoCopy, initiativeEmail, initiativeMailto, policyUpdated, type InfoSection } from '@/lib/fed3/public-info';
 import { SiteLinks } from '@/components/shared/SiteLinks';
+import { AboutBrochure } from './AboutBrochure';
 import styles from './info.module.css';
 
 export function InfoPage({ locale, section }: { locale: Locale; section: InfoSection }) {
@@ -22,16 +23,8 @@ export function InfoPage({ locale, section }: { locale: Locale; section: InfoSec
       <Link className={styles.language} href={fed3.routes[other][section]} lang={other} dir={ar ? 'ltr' : 'rtl'}>{ar ? 'English' : 'العربية'}</Link>
     </header>
     <main id="info-main" className={styles.main} tabIndex={-1}>
+      {section === 'about' ? <AboutBrochure locale={locale} /> : <>
       <div className={styles.hero}><p className={styles.kicker}>{t('Fed3 / مبادرة السيادة الرقمية', 'Fed3 / Digital Sovereignty Initiative')}</p><h1>{c.title}<span>.</span></h1><p className={styles.lead}>{c.lead}</p>{section === 'privacy' && <p className={styles.updated}>{t('آخر تحديث: ', 'Last updated: ')}<time dateTime={policyUpdated}>{t('16 تشرين الثاني 2026', 'November 16, 2026')}</time></p>}</div>
-      {section === 'about' && <>
-        <section className={styles.section}><h2>{t('شو بدنا نغيّر؟', 'What are we working towards?')}</h2><p>{t('بدنا يكون اختيار الأداة مبنيًا على فهم: شو بتقدّم، شو بتجمع، ومين بتحكّم بالملفات والحسابات. بنبدأ بتجربة صغيرة، وبنوضح حدود الأداة ومسؤولية استخدامها قبل التوسّع فيها.', 'We want tool choices to come from understanding what a service does, what it collects, and who controls files and accounts. We start with a small trial and explain limitations and responsibilities before expanding use.')}</p></section>
-        <section className={styles.section}><h2>{t('مسارات المبادرة', 'Our learning tracks')}</h2><div className={styles.cards}>{([
-          ['alternatives', t('البدائل الرقمية', 'Digital alternatives'), t('دليل ومقارنات بمصادر الناشر، وخطوات لتجربة بديل. ولعبة مكشوف بتخلّيك تشوف أثر مشاركة البيانات داخل محاكاة خيالية.', 'Publisher-sourced comparisons and practical first steps, plus Exposed, a fictional game about the consequences of sharing data.')],
-          ['home-cloud', t('السحابة المحلية', 'Local cloud'), t('تجربة Nextcloud على جهاز متوافق، مع شرح الصلاحيات والصيانة والنسخ الاحتياطي والتدريب.', 'Try Nextcloud on suitable hardware, with guidance on permissions, maintenance, backups and training.')],
-          ['communities', t('المجتمعات ومشاركة المعرفة', 'Communities and shared learning'), t('تعلّم وتجربة مع ناس بتعرفهم، ثم مشاركة الخطوات والنتائج ضمن خبرتك.', 'Learn and experiment with people you know, then share steps and results within your experience.')],
-        ] as const).map(([id, title, body]) => <article key={id}><h3>{title}</h3><p>{body}</p><Link href={routes[id]}>{t('استكشف المسار', 'Explore this track')} <span aria-hidden="true">←</span></Link></article>)}</div></section>
-        <section className={styles.section}><h2>{t('الفريق والجهة التي ننطلق منها', 'The team and where we work')}</h2><p>{t('يقود Fed3 متطوعون من برنامج اليافعين في مؤسسة رواد التنمية في عمّان، الأردن. نشارك مواد للتعلّم والتجربة، ونرجع إلى المصادر الرسمية عند مقارنة الأدوات. المقارنات مبنية على الوثائق المذكورة، وليست تدقيقًا أمنيًا مستقلًا.', 'Fed3 is led by youth-program volunteers at Ruwwad Al Tanmeya in Amman, Jordan. We share learning materials and use official sources when comparing tools. Comparisons reflect the cited documentation and are not independent security audits.')}</p></section>
-        <section className={styles.notice}><h2>{t('التسجيل والمرحلة الجاية', 'Registration and the next stage')}</h2><p>{t('التسجيل الجديد قريبًا. لم نعلن بعد مواعيد التدريب أو شروط الشهادات واحتساب الساعات التطوعية. المواد التعليمية بالموقع متاحة الآن، وتفاصيل المشاركة بتننشر بصفحة المجتمعات عند اعتمادها.', 'New registration is coming soon. Training dates, certificate requirements and volunteer-hour rules have not been announced yet. The site’s learning materials are available now; participation details will appear on the communities page when approved.')}</p><Link href={`${routes.communities}#community-participation`}>{t('شوف حالة المشاركة', 'Check participation status')}</Link></section>
       </>}
       {section === 'contact' && <>
         <section className={styles.contactCard}><p className={styles.kicker}>{t('بريد فريق المبادرة', 'Initiative team email')}</p><h2><a href={initiativeMailto}><bdi dir="ltr">{initiativeEmail}</bdi></a></h2><a className={styles.button} href={initiativeMailto}>{t('اكتب رسالة للفريق', 'Email the team')} <span aria-hidden="true">↗</span></a><p>{t('الرابط بفتح تطبيق البريد عندك. إذا ما فتح، انسخ العنوان واستخدم بريدك المعتاد. ما في نموذج إرسال داخل الموقع.', 'This link opens your email app. If it does not open, copy the address into your usual email service. There is no submission form on this site.')}</p></section>
