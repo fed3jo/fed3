@@ -1,8 +1,8 @@
 .brochure {
-  padding-top: 24px;
+  padding-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 20px;
 }
 
 .brochure a:focus-visible {
@@ -11,7 +11,7 @@
   border-radius: 6px;
 }
 
-/* Editorial Highlight Tokens */
+/* Deliberate Editorial Highlights */
 .hlDark {
   background: rgba(241, 110, 0, 0.24);
   color: #ffd3a6;
@@ -20,18 +20,10 @@
   box-shadow: inset 0 -3px 0 #f16e00;
 }
 
-.hlDarkInline {
-  background: rgba(241, 110, 0, 0.18);
-  color: #ffe2c4;
-  padding: 1px 5px;
-  border-radius: 5px;
-  font-weight: 600;
-}
-
 .hlOrange {
   background: #ffe3c4;
   color: var(--navy);
-  padding: 1px 6px;
+  padding: 0 6px;
   border-radius: 6px;
   font-weight: 700;
 }
@@ -39,23 +31,23 @@
 .hlPurple {
   background: #efe3f6;
   color: var(--purple);
-  padding: 1px 6px;
+  padding: 0 6px;
   border-radius: 6px;
   font-weight: 700;
 }
 
-/* Fold 1: Cover Sheet (Digital Navy + Action Orange Accent Bar + Subtle Dot Grid) */
+/* Fold 1: Clean Airy Cover Sheet */
 .cover {
   position: relative;
   background-color: var(--navy);
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(241, 110, 0, 0.16), transparent 42%),
-    radial-gradient(rgba(242, 239, 233, 0.14) 1px, transparent 1px);
-  background-size: 100% 100%, 20px 20px;
+    radial-gradient(circle at 12% 14%, rgba(241, 110, 0, 0.14), transparent 44%),
+    radial-gradient(rgba(242, 239, 233, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
   color: #fffaf0;
-  border-radius: 22px;
-  border-top: 5px solid var(--orange);
-  padding: clamp(20px, 3.2vw, 34px);
+  border-radius: 20px;
+  border-top: 4px solid var(--orange);
+  padding: clamp(18px, 3vw, 30px);
   overflow: hidden;
 }
 
@@ -68,56 +60,48 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 18px;
-  margin-bottom: 14px;
+  gap: 8px 14px;
+  margin-bottom: 12px;
 }
 
 .coverMark {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .logoBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
-  border-radius: 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
   background: var(--paper);
 }
 
-.coverMark > div {
+.brandLine {
+  margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brandName {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #ffffff;
 }
 
 .tagline {
-  font-size: 13px;
   color: #ffd0a6;
   font-weight: 600;
+  font-size: 13px;
 }
 
-.originPill {
-  margin: 0;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(242, 239, 233, 0.12);
-  border: 1px solid rgba(242, 239, 233, 0.24);
-  font-size: 13px;
-  color: #f2efe9;
+.originCity {
+  font-size: 12.5px;
+  color: #cdd8ea;
 }
 
 .coverTitle {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 3.9vw, 42px);
+  margin: 0 0 8px;
+  font-size: clamp(23px, 3.6vw, 38px);
   font-weight: 700;
   line-height: 1.32;
   max-width: 24ch;
@@ -125,100 +109,83 @@
 }
 
 .coverLead {
-  margin: 0 0 18px;
-  font-size: clamp(14.5px, 1.65vw, 17.5px);
-  line-height: 1.75;
-  color: #e6ebf4;
-  max-width: 68ch;
+  margin: 0 0 16px;
+  font-size: clamp(14px, 1.55vw, 16.5px);
+  line-height: 1.65;
+  color: #dce4f2;
+  max-width: 58ch;
 }
 
-/* Above-the-fold Upgraded Command Cards */
+/* Streamlined 4 Quick-Access Tiles (3 clean elements each) */
 .quickGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 11px;
+  gap: 10px;
 }
 
 .quickTile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: 10px;
-  min-height: 92px;
-  padding: 12px 13px;
-  border-radius: 16px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 14px;
   color: #ffffff;
   border: 1px solid rgba(242, 239, 233, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px rgba(4, 15, 36, 0.22);
-  transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease, background-color 170ms ease;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .quickTile:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 26px rgba(4, 15, 36, 0.34);
+  transform: translateY(-2px);
 }
 
 .quickTilePrimary {
   background: linear-gradient(145deg, #f97e19 0%, #f16e00 100%);
-  border-color: #ff9c47;
+  border-color: #ffa252;
   color: var(--ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px rgba(241, 110, 0, 0.28);
 }
 
 .quickTilePrimary:hover {
   background: linear-gradient(145deg, #ff8d2e 0%, #f7780d 100%);
-  border-color: #ffd0a6;
 }
 
 .quickTileGlass {
-  background: linear-gradient(155deg, rgba(252, 250, 246, 0.14) 0%, rgba(252, 250, 246, 0.06) 100%);
-  border-color: rgba(242, 239, 233, 0.28);
+  background: rgba(252, 250, 246, 0.1);
 }
 
 .quickTileGlass:hover {
-  background: linear-gradient(155deg, rgba(252, 250, 246, 0.22) 0%, rgba(252, 250, 246, 0.11) 100%);
-  border-color: rgba(242, 239, 233, 0.56);
+  background: rgba(252, 250, 246, 0.17);
+  border-color: rgba(242, 239, 233, 0.45);
 }
 
 .quickTileIndigo {
-  background: linear-gradient(155deg, rgba(86, 36, 116, 0.44) 0%, rgba(18, 42, 89, 0.72) 100%);
-  border-color: rgba(212, 168, 242, 0.36);
+  background: rgba(86, 36, 116, 0.36);
+  border-color: rgba(212, 168, 242, 0.32);
 }
 
 .quickTileIndigo:hover {
-  background: linear-gradient(155deg, rgba(105, 45, 141, 0.62) 0%, rgba(22, 52, 108, 0.85) 100%);
-  border-color: rgba(235, 207, 252, 0.6);
+  background: rgba(98, 42, 132, 0.52);
 }
 
 .quickTileInsta {
   background: linear-gradient(145deg, #6b2e91 0%, #562474 100%);
-  border-color: rgba(242, 200, 255, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(86, 36, 116, 0.34);
+  border-color: rgba(242, 200, 255, 0.36);
 }
 
 .quickTileInsta:hover {
   background: linear-gradient(145deg, #7c38a7 0%, #632985 100%);
-  border-color: #f3d7ff;
-}
-
-.quickHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .quickIconWrap {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: rgba(255, 250, 240, 0.16);
-  color: #ffffff;
+  background: rgba(255, 250, 240, 0.15);
 }
 
 .quickTilePrimary .quickIconWrap {
@@ -231,47 +198,9 @@
   color: var(--navy);
 }
 
-.quickTileIndigo .quickIconWrap {
-  background: rgba(239, 227, 246, 0.18);
-  color: #f6e4ff;
-}
-
 .quickTileInsta .quickIconWrap {
-  background: rgba(241, 110, 0, 0.26);
+  background: rgba(241, 110, 0, 0.24);
   color: #ffd5ad;
-}
-
-.quickTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.25;
-  background: rgba(17, 20, 26, 0.28);
-  color: #f2efe9;
-}
-
-.quickTilePrimary .quickTag {
-  background: rgba(6, 39, 89, 0.14);
-  color: var(--navy);
-}
-
-.liveDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffb36b;
-  animation: liveBlink 1.8s ease-in-out infinite;
-}
-
-.quickBody {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .quickText {
@@ -282,14 +211,14 @@
 }
 
 .quickText strong {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .quickText small {
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11.5px;
+  line-height: 1.3;
   color: #dbe3f0;
 }
 
@@ -299,86 +228,47 @@
 }
 
 .quickArrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
   font-size: 15px;
   font-weight: 700;
   line-height: 1;
-  background: rgba(255, 255, 255, 0.14);
-  transition: transform 170ms ease, background-color 170ms ease;
-}
-
-.quickTilePrimary .quickArrow {
-  background: rgba(6, 39, 89, 0.14);
-  color: var(--navy);
-}
-
-.quickTile:hover .quickArrow {
-  transform: translateX(-3px);
-  background: rgba(255, 255, 255, 0.26);
-}
-
-html[dir='ltr'] .quickTile:hover .quickArrow {
-  transform: translateX(3px);
-}
-
-.quickTilePrimary:hover .quickArrow {
-  background: var(--navy);
-  color: #ffffff;
-}
-
-@keyframes liveBlink {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
 }
 
 /* Section Headers */
 .sectionHeader {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .sectionHeader h2 {
-  margin: 0 0 6px;
-  font-size: clamp(22px, 2.8vw, 30px);
+  margin: 0 0 4px;
+  font-size: clamp(21px, 2.5vw, 27px);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--navy);
 }
 
 .sectionHeader p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.75;
-  color: #3c4a60;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #415066;
 }
 
-/* Fold 2: Doors Grid */
+/* Fold 2: Clean 4 Doors */
 .doorsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .doorCard {
   background: #fcfaf6;
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px;
+  border-radius: 18px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 
 .doorFeatured {
@@ -403,22 +293,22 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
 .doorBody {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .doorMeta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .doorBadgeOrange,
 .doorBadgeNavy,
 .doorBadgePurple,
 .doorBadgeInsta {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -446,82 +336,77 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
 }
 
 .doorLabel {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #4a5666;
 }
 
 .doorCard h3 {
   margin: 0;
-  font-size: clamp(19px, 2vw, 22px);
+  font-size: clamp(18px, 1.9vw, 21px);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--ink);
 }
 
 .doorCard p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.85;
+  font-size: 14.5px;
+  line-height: 1.75;
   color: #3c4a60;
 }
 
-.instaHandleLine {
-  font-size: 17px !important;
+.instaHandleInline {
+  color: var(--purple);
   font-weight: 700;
-  color: #562474 !important;
 }
 
-/* 5 App Quick Chips */
+/* Compact 1-line App Pills */
 .appChips {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .appChip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: #f5f1e8;
+  gap: 7px;
+  min-height: 38px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f4efe6;
   border: 1px solid rgba(6, 39, 89, 0.16);
+  font-size: 13px;
+  color: var(--ink);
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .appChip:hover {
-  background: #ece5d8;
+  background: #eae2d4;
   border-color: var(--navy);
 }
 
-.appChipText {
+.doorFooter {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
 }
 
-.appChipText strong {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.2;
+.doorActionsPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.appChipText small {
-  font-size: 12px;
-  color: #4a5666;
-  line-height: 1.25;
-}
-
-/* Action Buttons inside Doors */
-.doorActions {
+.doorFeatured .doorActionsPair {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+}
+
+.doorActionsSingle {
+  display: flex;
 }
 
 .btnOrange,
@@ -531,14 +416,19 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 11px;
-  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.3;
-  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  text-align: center;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.doorActionsSingle .btnNavy {
+  width: 100%;
 }
 
 .btnOrange {
@@ -571,7 +461,7 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
 .btnOutline {
   background: transparent;
   color: var(--navy);
-  border: 1.5px solid rgba(6, 39, 89, 0.34);
+  border: 1.5px solid rgba(6, 39, 89, 0.32);
 }
 
 .btnOutline:hover {
@@ -583,101 +473,95 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding-inline: 4px;
-  font-size: 14px;
+  min-height: 38px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #a94112;
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
 }
 
-/* Fold 3: Back-of-Brochure 3 Steps */
+/* Fold 3: Unified Slim Checklist */
 .checklistSection {
-  background: #e9e3d7;
-  border-radius: 22px;
-  padding: clamp(20px, 3.2vw, 32px);
+  display: flex;
+  flex-direction: column;
 }
 
-.stepsGrid {
+.checklistCard {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.stepCard {
   background: #fcfaf6;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.checklistRow {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.checklistRow + .checklistRow {
+  border-top: 1px solid var(--line);
 }
 
 .stepNum {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
   border-radius: 9px;
   background: var(--navy);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
-.stepCard h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
+.checklistText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.checklistText strong {
   color: var(--ink);
-  line-height: 1.4;
+  font-weight: 700;
 }
 
-.stepCard p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: #3c4a60;
+.checklistText span {
+  color: #415066;
 }
 
-/* Fold 4: Closing Strip (Crypto Purple) */
+/* Fold 4: Compact Closing Bar */
 .closingStrip {
   background: var(--purple);
   color: #ffffff;
-  border-radius: 22px;
-  padding: clamp(20px, 3vw, 30px);
+  border-radius: 18px;
+  padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 24px;
+  gap: 12px 20px;
 }
 
 .closingStrip a:focus-visible {
   outline-color: #fffaf0;
 }
 
-.closingText {
-  max-width: 60ch;
-}
-
-.closingText h2 {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.closingText p {
+.closingNote {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
+  max-width: 64ch;
+  font-size: 13.5px;
+  line-height: 1.7;
   color: #f0e6f7;
 }
 
@@ -685,19 +569,19 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .closingBtn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 11px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
   background: var(--orange);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -708,12 +592,12 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
 .closingGhost {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -721,7 +605,7 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* Tablet (641px - 1019px): 2-column doors with zero orphan gaps */
+/* Tablet (641px - 1019px) */
 @media (max-width: 1019px) {
   .quickGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -739,48 +623,37 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   }
 
   .doorInsta .doorBody {
-    flex: 1 1 320px;
+    flex: 1 1 300px;
   }
 
-  .stepsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .appChips {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .appChip {
-    flex: 0 1 auto;
+  .doorActionsSingle .btnNavy {
+    width: auto;
   }
 }
 
 /* Mobile Portrait (<= 640px) */
 @media (max-width: 640px) {
   .brochure {
-    padding-top: 14px;
-    gap: 20px;
+    padding-top: 12px;
+    gap: 16px;
   }
 
   .cover {
-    border-radius: 18px;
-    padding: 16px 15px;
+    border-radius: 16px;
+    padding: 15px 14px;
   }
 
   .coverTop {
     margin-bottom: 10px;
-    gap: 8px 10px;
   }
 
   .coverTitle {
-    font-size: 24px;
+    font-size: 23px;
     margin-bottom: 6px;
   }
 
   .coverLead {
     font-size: 13.5px;
-    line-height: 1.6;
     margin-bottom: 12px;
   }
 
@@ -790,20 +663,15 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
   }
 
   .quickTile {
-    min-height: 82px;
-    padding: 10px;
-    gap: 7px;
+    min-height: 58px;
+    padding: 9px 10px;
+    gap: 8px;
   }
 
   .quickIconWrap {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-  }
-
-  .quickTag {
-    font-size: 10px;
-    padding: 2px 6px;
   }
 
   .quickText strong {
@@ -814,14 +682,9 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
     font-size: 11px;
   }
 
-  .quickArrow {
-    width: 24px;
-    height: 24px;
-    font-size: 13px;
-  }
-
   .doorsGrid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .doorInsta {
@@ -829,65 +692,45 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
     align-items: stretch;
   }
 
-  .doorCard {
-    padding: 18px 16px;
+  .doorInsta .doorBody {
+    flex: 0 0 auto;
   }
 
-  .appChips {
+  .doorCard {
+    padding: 16px 15px;
+    gap: 12px;
+  }
+
+  .doorFeatured .doorActionsPair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
   }
 
-  .appChip {
-    min-width: 0;
-  }
-
-  .appChip:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .btnOrange,
-  .btnNavy,
-  .btnPurple,
-  .btnOutline {
+  .doorActionsSingle .btnNavy {
     width: 100%;
+  }
+
+  .checklistRow {
+    align-items: flex-start;
+    padding: 12px 14px;
+    gap: 11px;
   }
 }
 
-/* Mobile Landscape (compact height orientation) */
+/* Mobile Landscape */
 @media (orientation: landscape) and (max-height: 540px) {
   .brochure {
-    padding-top: 12px;
-    gap: 18px;
+    padding-top: 10px;
+    gap: 16px;
   }
 
   .cover {
-    padding: 16px 20px;
-  }
-
-  .coverTop {
-    margin-bottom: 8px;
-  }
-
-  .coverTitle {
-    font-size: 23px;
-    margin-bottom: 6px;
-  }
-
-  .coverLead {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin-bottom: 12px;
+    padding: 15px 18px;
   }
 
   .quickGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-  }
-
-  .quickTile {
-    min-height: 82px;
   }
 
   .doorsGrid {
@@ -900,15 +743,10 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
     flex-wrap: wrap;
     align-items: center;
   }
-
-  .stepsGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .quickTile,
-  .quickArrow,
   .appChip,
   .btnOrange,
   .btnNavy,
@@ -917,12 +755,7 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
     transition: none;
   }
 
-  .liveDot {
-    animation: none;
-  }
-
-  .quickTile:hover,
-  .quickTile:hover .quickArrow {
+  .quickTile:hover {
     transform: none;
   }
 }
@@ -930,8 +763,7 @@ html[dir='ltr'] .quickTile:hover .quickArrow {
 @media print {
   .cover,
   .doorCard,
-  .checklistSection,
-  .stepCard,
+  .checklistCard,
   .closingStrip {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
