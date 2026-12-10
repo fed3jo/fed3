@@ -5,7 +5,26 @@ export const t = (ar: string, en: string): Copy => ({ ar, en });
 export const categories = {
   messaging: t('المراسلة', 'Messaging'), browser: t('التصفح', 'Browsing'),
   email: t('البريد', 'Email'), storage: t('التخزين', 'Storage'), documents: t('المستندات', 'Documents'),
+  search: t('البحث', 'Search'), maps: t('الخرائط', 'Maps'), photos: t('الصور', 'Photos'),
+  passwords: t('كلمات المرور', 'Passwords'), security: t('المصادقة الثنائية', 'Two-factor auth'),
+  transfer: t('نقل الملفات', 'File transfer'), meetings: t('الاجتماعات', 'Meetings'),
+  ai: t('الذكاء الاصطناعي', 'AI'), spreadsheets: t('الجداول والبيانات', 'Spreadsheets'),
+  notes: t('الملاحظات', 'Notes'), design: t('التصميم', 'Design'),
+  video: t('المونتاج', 'Video editing'), development: t('البرمجة', 'Development'),
 };
+export const categoryGroups = [
+  { id: 'all', label: t('الكل', 'All'), categories: [] as string[] },
+  { id: 'communication', label: t('التواصل والبريد', 'Messaging & Email'), categories: ['messaging', 'email', 'meetings'] },
+  { id: 'web-ai', label: t('التصفح والبحث والذكاء', 'Web, Search & AI'), categories: ['browser', 'search', 'ai'] },
+  { id: 'files-office', label: t('الملفات والمكتب', 'Files & Office'), categories: ['storage', 'documents', 'spreadsheets', 'notes', 'transfer'] },
+  { id: 'privacy-daily', label: t('الصور والخرائط والأمان', 'Photos, Maps & Security'), categories: ['photos', 'maps', 'passwords', 'security'] },
+  { id: 'creative-dev', label: t('التصميم والمونتاج والبرمجة', 'Design, Video & Dev'), categories: ['design', 'video', 'development'] },
+] as const;
+export type CategoryGroupId = (typeof categoryGroups)[number]['id'];
+export function groupForCategory(category: string): Exclude<CategoryGroupId, 'all'> {
+  const match = categoryGroups.find(group => group.id !== 'all' && (group.categories as readonly string[]).includes(category));
+  return (match?.id ?? 'files-office') as Exclude<CategoryGroupId, 'all'>;
+}
 export type Category = string;
 export const criteria = {
   encryption: t('التشفير ومن يقرأ المحتوى', 'Encryption & content access'),

@@ -9,7 +9,13 @@
 
 /* Main Showcase & Stage */
 .showcase{max-width:1380px;margin-inline:auto;outline-offset:6px;width:100%}
-.appList{display:flex;justify-content:center;gap:9px;margin-bottom:22px;max-width:860px;margin-inline:auto;flex-wrap:wrap}
+.categoryBar{display:flex;justify-content:center;gap:8px;margin-bottom:16px;max-width:1120px;margin-inline:auto;flex-wrap:wrap}
+.categoryBar>button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid #0627591f;border-radius:9999px;background:#fffdf8;color:var(--navy);font-size:12.5px;font-weight:500;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.categoryBar>button:hover{border-color:#0627594d;transform:translateY(-1px)}
+.categoryBar>button small{display:inline-grid;place-items:center;min-width:22px;height:20px;padding-inline:6px;border-radius:9999px;background:#06275912;color:var(--navy);font-size:11px;font-weight:600}
+.categoryBar>button[aria-current=true]{background:var(--navy);border-color:var(--navy);color:var(--paper);box-shadow:0 6px 18px rgba(6,39,89,.16)}
+.categoryBar>button[aria-current=true] small{background:var(--orange);color:#fff}
+.appList{display:flex;justify-content:center;gap:9px;margin-bottom:22px;max-width:1120px;margin-inline:auto;flex-wrap:wrap}
 .appList>button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:51px;min-width:0;padding:11px 17px;border:1px solid #06275915;border-radius:50px;background:#fffdf866;color:var(--navy);transition:all .2s ease}
 .appList bdi{font-size:12px;font-weight:500}
 .appList>button[aria-pressed=true]{background:#fffdf8;border-color:#56247466;box-shadow:0 5px 18px #06275908;transform:scale(1.03)}

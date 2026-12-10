@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { seedDocuments } from '../lib/cms/seed';
 import { alternatives } from '../lib/fed3/alternatives';
 import { comparisonGroups } from '../lib/fed3/comparison-layout';
 import { comparisonBriefs } from '../lib/fed3/comparison-briefs';
@@ -80,8 +81,8 @@ for (const locale of ['ar', 'en'] as const) {
     await expect(page.locator('#comparison select')).toHaveCount(0);
     const trigger = page.locator('[data-comparison-picker]>button');
     await trigger.click();
-    await expect(page.locator('[data-comparison-option]')).toHaveCount(5);
-    await expect(page.locator('[data-comparison-option] img')).toHaveCount(10);
+    await expect(page.locator('[data-comparison-option]')).toHaveCount(seedDocuments.length);
+    await expect(page.locator('[data-comparison-option] img')).toHaveCount(seedDocuments.length * 2);
     await expect(page.locator('[data-comparison-option=brave]')).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('Escape');
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -89,14 +90,20 @@ for (const locale of ['ar', 'en'] as const) {
     await trigger.click();
     await page.locator('#comparison-heading').click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    for (const app of alternatives) {
+    for (const app of seedDocuments) {
       await trigger.click();
       await page.locator(`[data-comparison-option="${app.id}"]`).click();
       const action = page.locator('#comparison a[data-download]').first();
-      await expect(action).toHaveAttribute('aria-label', appStart[app.id].downloadLabel[locale]);
+      await expect(action).toHaveAttribute('aria-label', app.start.downloadLabel[locale]);
       await expect(action).toHaveAttribute('href', app.download);
       await expect(page.locator('#comparison ol>li')).toHaveCount(0);
       await expect(page.locator('#comparison a[data-download]')).toHaveCount(1);
     }
+    await trigger.click();
+    expect(await page.locator('[data-comparison-option] img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    if (locale === 'ar') {
+      await page.screenshot({ path: 'test-results/comparison-picker-all-logos.png', fullPage: false });
+    }
+    await page.keyboard.press('Escape');
   });
 }

@@ -23,14 +23,14 @@ for (const locale of ['ar', 'en']) {
       await expect(carousel.locator('[data-showcase-card] a[target="_blank"]').first()).toHaveAttribute('href', sources[index]);
       if (index < ids.length - 1) await next.click();
     }
-    await next.click();
+    await carousel.getByRole('button', { name: locale === 'ar' ? 'عرض Signal' : 'Show Signal', exact: true }).click();
     await expect(carousel).toHaveAttribute('data-active-app', 'signal');
     await carousel.getByRole('button', { name: locale === 'ar' ? 'التطبيق السابق' : 'Previous app', exact: true }).click();
-    await expect(carousel).toHaveAttribute('data-active-app', 'onlyoffice');
-    await carousel.getByRole('button', { name: locale === 'ar' ? 'قارن الآن: ONLYOFFICE / Google Docs' : 'Compare now: ONLYOFFICE / Google Docs', exact: true }).click();
+    await expect(carousel).toHaveAttribute('data-active-app', 'vscodium');
+    await carousel.getByRole('button', { name: locale === 'ar' ? 'قارن الآن: VSCodium / Visual Studio Code' : 'Compare now: VSCodium / Visual Studio Code', exact: true }).click();
     await expect(page.locator('#comparison')).toBeFocused();
-    await expect(page.locator('#comparison [data-app-name]')).toHaveText(['Google Docs', 'ONLYOFFICE']);
-    await expect(page).toHaveURL(/app=onlyoffice.*#comparison/);
+    await expect(page.locator('#comparison [data-app-name]')).toHaveText(['Visual Studio Code', 'VSCodium']);
+    await expect(page).toHaveURL(/app=vscodium.*#comparison/);
   });
 
   test(`touch swiping advances the carousel without turning vertical scrolling into an app change (${locale})`, async ({ page, context }) => {

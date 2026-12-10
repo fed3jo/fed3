@@ -5,7 +5,7 @@ import { useCatalog } from './CatalogContext';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { Locale } from '@/lib/fed3/config';
-import { type Alternative } from '@/lib/fed3/alternatives';
+import { categoryGroups, groupForCategory, type Alternative, type CategoryGroupId } from '@/lib/fed3/alternatives';
 import { PlainText } from './PlainText';
 import { AppLogo } from './AppLogo';
 import { DirectionalArrow, DownloadIcon } from './DirectionalArrow';
@@ -18,12 +18,24 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
   const ar = locale === 'ar';
   const root = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [activeGroup, setActiveGroup] = useState<CategoryGroupId>('all');
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [direction, setDirection] = useState(1);
   const [hasAutoSwapped, setHasAutoSwapped] = useState(false);
   const autoSwapTimer = useRef<NodeJS.Timeout | null>(null);
   const userInteracted = useRef(false);
   const isHovered = useRef(false);
+
+  const visibleItems = activeGroup === 'all'
+    ? items
+    : items.filter(item => groupForCategory(item.category) === activeGroup);
+  const activeItems = visibleItems.length ? visibleItems : items;
+
+  useEffect(() => {
+    if (activeGroup !== 'all' && !visibleItems.some(item => item.id === selectedId)) {
+      setActiveGroup('all');
+    }
+  }, [selectedId]);
 
   useEffect(() => {
     const element = root.current;
@@ -36,12 +48,13 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update); };
   }, []);
 
-  const index = Math.max(0, items.findIndex(item => item.id === selectedId));
-  const app = items[index];
-  const prevIndex = (index - 1 + items.length) % items.length;
-  const nextIndex = (index + 1) % items.length;
-  const prevApp = items[prevIndex];
-  const nextApp = items[nextIndex];
+  const index = Math.max(0, activeItems.findIndex(item => item.id === selectedId));
+  const app = activeItems[index];
+  const hasNeighbors = activeItems.length > 1;
+  const prevIndex = (index - 1 + activeItems.length) % activeItems.length;
+  const nextIndex = (index + 1) % activeItems.length;
+  const prevApp = activeItems[prevIndex];
+  const nextApp = activeItems[nextIndex];
 
   const select = (next: number, isManual = true) => {
     if (isManual) {
@@ -49,7 +62,18 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
       if (autoSwapTimer.current) clearTimeout(autoSwapTimer.current);
     }
     setDirection(next >= index ? 1 : -1);
-    onSelect(items[(next + items.length) % items.length].id);
+    onSelect(activeItems[(next + activeItems.length) % activeItems.length].id);
+  };
+
+  const chooseGroup = (groupId: CategoryGroupId) => {
+    userInteracted.current = true;
+    if (autoSwapTimer.current) clearTimeout(autoSwapTimer.current);
+    setActiveGroup(groupId);
+    const nextList = groupId === 'all' ? items : items.filter(item => groupForCategory(item.category) === groupId);
+    if (nextList.length && !nextList.some(item => item.id === selectedId)) {
+      setDirection(1);
+      onSelect(nextList[0].id);
+    }
   };
 
   useEffect(() => {
@@ -110,8 +134,27 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
       onMouseEnter={() => { isHovered.current = true; }}
       onMouseLeave={() => { isHovered.current = false; }}
     >
+      <div className={styles.categoryBar} role="group" aria-label={ar ? 'تصنيفات البدائل' : 'Alternative categories'}>
+        {categoryGroups.map(group => {
+          const count = group.id === 'all' ? items.length : items.filter(item => groupForCategory(item.category) === group.id).length;
+          if (!count) return null;
+          return (
+            <button
+              key={group.id}
+              type="button"
+              aria-current={activeGroup === group.id ? 'true' : undefined}
+              data-category-tab={group.id}
+              onClick={() => chooseGroup(group.id)}
+            >
+              <span>{group.label[locale]}</span>
+              <small>{count}</small>
+            </button>
+          );
+        })}
+      </div>
+
       <div className={styles.appList} role="group" aria-label={ar ? 'اختر تطبيقًا لعرضه' : 'Choose an app to explore'}>
-        {items.map((item, i) => (
+        {activeItems.map((item, i) => (
           <button
             type="button"
             key={item.id}
@@ -127,14 +170,14 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
 
       <div className={styles.viewer}>
         <div className={styles.controls}>
-          <button type="button" aria-label={ar ? 'التطبيق السابق' : 'Previous app'} onClick={() => select(index - 1)}>
+          <button type="button" aria-label={ar ? 'التطبيق السابق' : 'Previous app'} disabled={!hasNeighbors} onClick={() => select(index - 1)}>
             ←
           </button>
           <span role="status" aria-live="polite" aria-atomic="true">
-            <bdi>{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</bdi>
+            <bdi>{String(index + 1).padStart(2, '0')} / {String(activeItems.length).padStart(2, '0')}</bdi>
             <span className="sr-only"> {app.name}</span>
           </span>
-          <button type="button" aria-label={ar ? 'التطبيق التالي' : 'Next app'} onClick={() => select(index + 1)}>
+          <button type="button" aria-label={ar ? 'التطبيق التالي' : 'Next app'} disabled={!hasNeighbors} onClick={() => select(index + 1)}>
             →
           </button>
         </div>
@@ -147,7 +190,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
         >
           <div className={styles.stage}>
             {/* Flanking Card: Previous (Right side in RTL, Left side in LTR) */}
-            <aside
+            {hasNeighbors && <aside
               className={`${styles.sideCard} ${styles.sideCardPrev}`}
               data-showcase-peek="prev"
               onClick={() => select(index - 1)}
@@ -194,7 +237,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
                   <DirectionalArrow />
                 </div>
               </div>
-            </aside>
+            </aside>}
 
             {/* Center Active Card */}
             <div className={styles.centerWrapper}>
@@ -278,7 +321,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
             </div>
 
             {/* Flanking Card: Next (Left side in RTL, Right side in LTR) */}
-            <aside
+            {hasNeighbors && <aside
               className={`${styles.sideCard} ${styles.sideCardNext}`}
               data-showcase-peek="next"
               onClick={() => select(index + 1)}
@@ -325,7 +368,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
                   <DirectionalArrow />
                 </div>
               </div>
-            </aside>
+            </aside>}
           </div>
         </div>
       </div>

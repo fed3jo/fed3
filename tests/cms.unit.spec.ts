@@ -18,8 +18,8 @@ async function database(){
 async function apply(db:PGlite,actor:string,action:string,body:unknown,version:number|null=null){const r=await db.query<{result:any}>('select cms_apply($1,$2,$3,$4) as result',[actor,action,JSON.stringify(body),version]);return r.rows[0].result;}
 async function snapshot(db:PGlite){const r=await db.query<{value:unknown}>('select cms_snapshot($1) as value',[manager]);return backupSchema.parse(r.rows[0].value);}
 
-test('existing five apps meet publication requirements and unsafe content is rejected',()=>{
-  expect(seedDocuments).toHaveLength(5);
+test('existing 23 apps meet publication requirements and unsafe content is rejected',()=>{
+  expect(seedDocuments).toHaveLength(23);
   for(const doc of seedDocuments){expect(appSchema.safeParse(doc).success,doc.id).toBe(true);expect(publishIssues(doc),doc.id).toEqual([]);}
   expect(appSchema.safeParse({...seedDocuments[0],official:'javascript:alert(1)'}).success).toBe(false);
   expect(appSchema.safeParse({...seedDocuments[0],reviewedOn:'2026-02-31'}).success).toBe(false);

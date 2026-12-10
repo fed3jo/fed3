@@ -9,7 +9,12 @@ test('the streamlined app showcase and all five comparisons keep matching guides
   await expect(page.locator('#game')).toBeFocused();
   await expect(page.locator('[data-exposed-game]')).toHaveCount(0);
   await expect(page.locator('[data-showcase-card]')).toHaveCount(1);
-  await expect(page.locator('[data-app-showcase] button[aria-pressed]')).toHaveCount(5);
+  await expect(page.locator('[data-app-showcase] button[aria-pressed]')).toHaveCount(23);
+  await page.locator('[data-category-tab="creative-dev"]').click();
+  await expect(page.locator('[data-app-showcase] button[aria-pressed]')).toHaveCount(4);
+  await expect(page.locator('[data-showcase-card] h3')).toHaveText(['PhotoCraft']);
+  await page.locator('[data-category-tab="all"]').click();
+  await expect(page.locator('[data-app-showcase] button[aria-pressed]')).toHaveCount(23);
   await expect(page.locator('[data-comparison-group]')).toHaveCount(4);
   await expect(page.locator('[data-comparison-row]')).toHaveCount(10);
   await expect(page.locator('#catalog').getByRole('searchbox')).toHaveCount(0);
@@ -25,13 +30,22 @@ test('the streamlined app showcase and all five comparisons keep matching guides
     ['proton-mail', 'Gmail', 'Proton Mail', 'https://proton.me/mail'],
     ['nextcloud', 'Google Drive', 'Nextcloud', 'https://nextcloud.com/install/'],
     ['onlyoffice', 'Google Docs', 'ONLYOFFICE', 'https://www.onlyoffice.com/download-desktop'],
+    ['duckduckgo', 'Google Search', 'DuckDuckGo', 'https://duckduckgo.com/app'],
+    ['bitwarden', 'Google Password Manager', 'Bitwarden', 'https://bitwarden.com/download/'],
+    ['zen-browser', 'Microsoft Edge', 'Zen Browser', 'https://zen-browser.app/download/'],
+    ['lumo', 'ChatGPT', 'Lumo', 'https://lumo.proton.me/'],
+    ['gridcraft', 'Google Sheets', 'GridCraft', 'https://getartcraft.com/'],
+    ['photocraft', 'Adobe Photoshop', 'PhotoCraft', 'https://getartcraft.com/'],
+    ['vectorcraft', 'Adobe Illustrator', 'VectorCraft', 'https://getartcraft.com/'],
+    ['filmcraft', 'Adobe Premiere Pro', 'FilmCraft', 'https://getartcraft.com/'],
+    ['vscodium', 'Visual Studio Code', 'VSCodium', 'https://github.com/VSCodium/vscodium/releases'],
   ]) {
     await page.locator('[data-comparison-picker]>button').click();
     await page.locator(`[data-comparison-option="${id}"]`).click();
     await expect(page.locator('#comparison [data-app-name]')).toHaveText([current, alternative]);
     await expect(page.locator('[data-comparison-row]')).toHaveCount(10);
-    await expect(page.locator('[data-comparison-row]')).toHaveCount(10);
     await expect(page.locator('#comparison a[data-download]').first()).toHaveAttribute('href', id === 'proton-mail' ? 'https://proton.me/mail/download' : official);
+    await page.getByRole('button', { name: `عرض ${alternative}`, exact: true }).click();
     await expect(page.locator('#catalog').getByRole('link', { name: `صفحة التطبيق: ${alternative}`, exact: true })).toHaveAttribute('href', `/ar/apps/${id}/`);
     expect(await page.locator('[data-comparison-row]').evaluateAll(rows => rows.every(row => row.querySelectorAll('a[href^="https://"]').length > 0))).toBe(true);
   }
