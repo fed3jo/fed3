@@ -72,7 +72,7 @@ const copy = {
   ar: {
     title: 'خزنة محادثاتك + محوّل Signal',
     subtitle:
-      'اقرأ ملف تصدير واتساب (.zip مع المرفقات أو .txt) داخل متصفحك فقط، احفظه كخزنة HTML مشفّرة بكلمة سر تفتح بدون إنترنت، أو حوّله لصيغة جاهزة للاستيراد على أندرويد.',
+      'اقرأ ملف تصدير واتساب (.zip مع المرفقات أو .txt) داخل متصفحك فقط، احفظه كخزنة HTML مشفّرة بكلمة سر تفتح بدون إنترنت، أو انقله إلى Signal.',
     dropTitle: 'ارمي ملف تصدير واتساب هنا أو اختره من جهازك',
     dropHint: 'يدعم تصدير أندرويد وآيفون بالعربي والإنجليزي (.zip أو .txt). حتى تظهر الصور والفيديوهات والفويسات هنا، اختر «تضمين الوسائط» وقت التصدير.',
     pickFile: 'اختر ملف واتساب (.zip / .txt)',
@@ -105,14 +105,14 @@ const copy = {
       'هذا الملف تصدير «بدون وسائط»، لذلك فيه نص فقط. لعرض الصور والفيديوهات أعد التصدير من واتساب واختر «تضمين الوسائط».',
     capNote:
       'واتساب يحدّ التصدير مع الوسائط بأحدث 10,000 رسالة تقريبًا. إذا كانت محادثتك أقدم من أول رسالة ظاهرة هنا، صدّرها مرة ثانية «بدون وسائط» لتحصل على نص أطول.',
-    signalTag: 'لأندرويد',
+    signalTag: 'لأندرويد و iPhone',
     signalTitle: 'مسار ب: انقلها إلى Signal مع صورها',
     signalDesc:
       'Signal لا يوفر استيرادًا رسميًا من واتساب، فبنينا أداة مفتوحة المصدر تشتغل على كمبيوترك وتدمج محادثتك بنسخة Signal الاحتياطية، مع الصور والفيديوهات والفويسات.',
     signalGuideLink: 'افتح الخطوات، خطوة بخطوة',
     oldFormatTitle: 'نسختك بالصيغة القديمة (ملف واحد ينتهي بـ ⁦.backup⁩)؟',
     signalWarn:
-      'حمّل result.json وادمجه بالأداة المفتوحة signalbackup-tools. اكتب فيها --listrecipients لتعرف رقم جهة الاتصال، وحطه مكان <RECIPIENT_ID> في الأمر. هذا الملف فيه النص فقط بدون الصور والفيديو.',
+      'هذه الصيغة على أندرويد فقط. حمّل result.json وادمجه بالأداة المفتوحة signalbackup-tools. اكتب فيها --listrecipients لتعرف رقم جهة الاتصال، وحطه مكان <RECIPIENT_ID> في الأمر. هذا الملف فيه النص فقط بدون الصور والفيديو.',
     downloadJson: 'حمّل result.json',
     copyCmd: 'انسخ أمر التيرمينال',
     copied: 'تم النسخ!',
@@ -127,7 +127,7 @@ const copy = {
   en: {
     title: 'WhatsApp Vault & Signal Bridge',
     subtitle:
-      'Read WhatsApp exports (.zip with media or .txt) locally in your browser, seal an offline AES-256-GCM encrypted HTML vault, or convert history to signalbackup-tools JSON for Android.',
+      'Read WhatsApp exports (.zip with media or .txt) locally in your browser, seal an offline AES-256-GCM encrypted HTML vault, or move the chat to Signal.',
     dropTitle: 'Drop a WhatsApp export (.zip or .txt) here or pick a file',
     dropHint: 'Supports Android & iOS exports in Arabic and English. To see photos, videos and voice notes here, choose "Include media" when exporting.',
     pickFile: 'Choose WhatsApp file (.zip / .txt)',
@@ -160,14 +160,14 @@ const copy = {
       'This is a "without media" export, so it holds text only. To see photos and videos, export again from WhatsApp and choose "Include media".',
     capNote:
       'WhatsApp limits exports with media to roughly the latest 10,000 messages. If your chat is older than the first message here, export it again "without media" for a longer text history.',
-    signalTag: 'For Android',
+    signalTag: 'For Android and iPhone',
     signalTitle: 'Path B: Move it to Signal with its photos',
     signalDesc:
       'Signal has no official WhatsApp import, so we built an open-source tool that runs on your computer and merges your chat into a Signal backup, with its photos, videos and voice notes.',
     signalGuideLink: 'Open the step-by-step guide',
     oldFormatTitle: 'Is your backup in the old format (one file ending in .backup)?',
     signalWarn:
-      'Download result.json and merge it with the open-source signalbackup-tools. Run it with --listrecipients to find the contact id, and put it in place of <RECIPIENT_ID> in the command. This file holds text only, without photos or video.',
+      'This format exists on Android only. Download result.json and merge it with the open-source signalbackup-tools. Run it with --listrecipients to find the contact id, and put it in place of <RECIPIENT_ID> in the command. This file holds text only, without photos or video.',
     downloadJson: 'Download result.json',
     copyCmd: 'Copy CLI command',
     copied: 'Copied!',

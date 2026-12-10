@@ -15,7 +15,7 @@ const copy = {
     chat: {
       title: 'انقل محادثاتك من واتساب إلى Signal',
       body: 'رسائلك القديمة بتنتقل مع صورها وفيديوهاتها وتواريخها، وبتلاقيها بمحادثتك مع نفس الشخص.',
-      needs: 'تجريبية، ولتلفونات أندرويد. بدك كمبيوتر، ومعك دليل خطوة بخطوة.',
+      needs: 'تجريبية، لأندرويد و iPhone. بدك كمبيوتر، ومعك دليل خطوة بخطوة.',
       action: 'ابدأ نقل المحادثات',
       from: 'واتساب', to: 'Signal',
       hello: 'وصلت الصور؟', reply: 'وصلت، ما أحلاها!',
@@ -38,7 +38,7 @@ const copy = {
     chat: {
       title: 'Move your chats from WhatsApp to Signal',
       body: 'Your old messages move with their photos, videos and dates, into your chat with the same person.',
-      needs: 'Experimental, for Android phones. You need a computer, and a step-by-step guide comes with it.',
+      needs: 'Experimental, for Android and iPhone. You need a computer, and a step-by-step guide comes with it.',
       action: 'Start moving chats',
       from: 'WhatsApp', to: 'Signal',
       hello: 'Did the photos arrive?', reply: 'Yes, they look great!',

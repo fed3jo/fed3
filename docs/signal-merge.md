@@ -1,7 +1,7 @@
 # WhatsApp to Signal merge
 
-`npm run signal:merge` adds a one-to-one WhatsApp export, with its media, to a Signal Android on-device
-backup in the new folder format (`SignalBackups/signal-backup-…`).
+`npm run signal:merge` adds a one-to-one WhatsApp export, with its media, to a Signal on-device backup
+in the folder format (`SignalBackups/signal-backup-…`) that Android and iPhone share. iPhone has it since Signal 8.30.
 
 ```
 npx -y tsx@4 scripts/signal-merge/index.ts
@@ -21,6 +21,9 @@ Optional: `--chat <WhatsApp ZIP>`, `--backup <SignalBackups folder>`, `--out <ne
 
 Code: `lib/toolkit/signal-backup/` (`container.ts` encryption, `frames.ts` reading, `merge.ts` conversion,
 `validate.ts` the checks libsignal makes). Tests: `signal-container.unit.spec.ts`, `signal-merge.unit.spec.ts`.
+
+A full transfer has been done on a real Android phone. The iPhone side is checked against Signal-iOS source
+(`LocalFileBackupManager`, `AttachmentManagerImpl`, December 2026) and unit tests, not yet on a real iPhone.
 
 The format was written from Signal's public source (Signal-Android `LocalArchiver`, libsignal 0.109.2
 `message-backup`). The encryption is tested against libsignal's published vectors and its own encrypted sample.

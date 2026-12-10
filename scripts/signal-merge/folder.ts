@@ -21,6 +21,8 @@ import { validateBackup } from '../../lib/toolkit/signal-backup/validate';
 import { parseWhatsAppChat, type WhatsAppChat } from '../../lib/toolkit/whatsapp-parser';
 import { readZipArchive, type ZipArchive } from '../../lib/toolkit/zip-reader';
 
+// The Mac and iPhone file apps leave their own hidden files between the media
+const MEDIA_NAME = /^[0-9a-f]{64}$/;
 const SNAPSHOT = /^signal-backup-\d{4}(?:-\d{2}){5}$/;
 
 export type OpenBackup = {
@@ -56,7 +58,9 @@ export async function openBackup(path: string, recoveryKey: string): Promise<Ope
   if (getString(readFields(contents.info), 4)?.startsWith('Desktop')) {
     throw new Error('This backup was made by Signal on a computer, and restoring it can lose messages that are only on the phone. Use the SignalBackups folder from the phone');
   }
-  return { root, snapshot, contents, mediaNames: readFilesList(await read('files')), backupKey, backupId };
+  // Signal for iPhone leaves this list out when the backup has no media at all
+  const mediaNames = existsSync(join(root, snapshot, 'files')) ? readFilesList(await read('files')) : [];
+  return { root, snapshot, contents, mediaNames, backupKey, backupId };
 }
 
 export async function openChat(zipPath: string): Promise<{ chat: WhatsAppChat; archive: ZipArchive }> {
@@ -82,7 +86,7 @@ async function listMedia(root: string): Promise<string[]> {
   const lists = await Promise.all(
     folders.filter(folder => folder.isDirectory()).map(folder => readdir(join(root, 'files', folder.name))),
   );
-  return lists.flat();
+  return lists.flat().filter(name => MEDIA_NAME.test(name));
 }
 
 export type WriteReport = { target: string; snapshot: string; merge: MergeResult; checkedMedia: number; warnings: string[] };

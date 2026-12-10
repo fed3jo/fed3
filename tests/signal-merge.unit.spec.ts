@@ -137,6 +137,54 @@ test.describe('WhatsApp into Signal folder backup', () => {
     expect(await readdir(join(folder, 'out', 'SignalBackups', 'files'))).toHaveLength(256);
   });
 
+  test('merges an iPhone export into an iPhone backup that has no media yet', async () => {
+    await writeSignalBackup(folder, 'Friend', [incoming('before', BEFORE)], '8.40.0.2057', false);
+    const photo = '00000003-PHOTO-2025-01-31-09-16-05.png';
+    const voice = '00000004-AUDIO-2025-01-31-09-17-10.opus';
+    await writeFile(
+      join(folder, 'chat.zip'),
+      buildTestZip([
+        {
+          name: '_chat.txt',
+          content: new TextEncoder().encode(
+            [
+              '[31/01/2025, 9:15:20 AM] Friend: \u200eMessages and calls are end-to-end encrypted.',
+              '[31/01/2025, 9:15:40 AM] Me: صباح الخير',
+              `\u200e[31/01/2025, 9:16:05 AM] Friend: \u200e<attached: ${photo}>`,
+              `\u200e[31/01/2025, 9:17:10 AM] Me: \u200e<attached: ${voice}>`,
+            ].join('\r\n'),
+          ),
+          compress: true,
+        },
+        { name: photo, content: PNG },
+        { name: voice, content: VOICE },
+      ]),
+    );
+
+    const report = await merge(folder, join(folder, 'out'));
+    expect(report.merge).toMatchObject({ addedMedia: 2, missingFiles: [] });
+    expect(report.checkedMedia).toBe(2);
+    expect(report.warnings).toEqual([]);
+
+    const merged = await openBackup(join(folder, 'out'), TEST_RECOVERY_KEY);
+    expect(merged.mediaNames).toEqual(report.merge.mediaNames);
+    const messages = readMessages(merged.contents.frames);
+    expect(messages.find(m => m.text === 'صباح الخير')).toMatchObject({ fromMe: true, sent: Date.UTC(2025, 0, 31, 6, 15, 40) });
+    expect(messages.find(m => m.mime === 'image/png')).toMatchObject({ fromMe: false, width: 640 });
+    expect(messages.find(m => m.voice)).toMatchObject({ fromMe: true, mime: 'audio/ogg' });
+  });
+
+  test('leaves behind the hidden files a Mac or iPhone adds to the media folders', async () => {
+    await writeSignalBackup(folder, 'Friend', []);
+    const files = join(folder, 'SignalBackups', 'files');
+    const [group] = await readdir(files);
+    await writeFile(join(files, '.DS_Store'), 'x');
+    await writeFile(join(files, group, '.DS_Store'), 'x');
+    const report = await merge(folder, join(folder, 'out'));
+    expect(report.warnings).toEqual([]);
+    expect(await readdir(join(folder, 'out', 'SignalBackups', 'files', group))).not.toContain('.DS_Store');
+  });
+
   test('refuses a backup made by Signal Desktop, which lacks the full phone history', async () => {
     await writeSignalBackup(folder, 'Friend', [incoming('before', BEFORE)], 'Desktop 8.1.0');
     await expect(openBackup(folder, TEST_RECOVERY_KEY)).rejects.toThrow(/made by Signal on a computer/);

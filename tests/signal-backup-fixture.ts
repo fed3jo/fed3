@@ -28,8 +28,11 @@ export function incoming(text: string, at: number, received = at): Bytes {
   return frame(4, new ProtoWriter().uint(1, FRIEND_CHAT_ID).uint(2, FRIEND_ID).uint(3, at).message(8, details).message(11, body));
 }
 
-/** A small but complete backup in Signal's folder format, laid out in the order Signal Android exports. */
-export async function writeSignalBackup(folder: string, friendName: string, messages: Bytes[], appVersion = 'test'): Promise<{ frames: Bytes[]; info: Bytes }> {
+/**
+ * A small but complete backup in Signal's folder format, laid out in the order Signal Android exports.
+ * Without the photo it is what Signal for iPhone writes when there is no media: empty `files` folder, no media list.
+ */
+export async function writeSignalBackup(folder: string, friendName: string, messages: Bytes[], appVersion = 'test', withPhoto = true): Promise<{ frames: Bytes[]; info: Bytes }> {
   const root = join(folder, 'SignalBackups');
   const snapshot = join(root, 'signal-backup-2026-12-10-13-16-58');
   await mkdir(snapshot, { recursive: true });
@@ -38,8 +41,8 @@ export async function writeSignalBackup(folder: string, friendName: string, mess
   const localKey = randomBytes(64);
   const hash = await sha256(photo);
   const mediaName = await localMediaName(hash, localKey);
-  await mkdir(join(root, 'files', mediaName.slice(0, 2)), { recursive: true });
-  await writeFile(join(root, 'files', mediaName.slice(0, 2), mediaName), await sealMedia(photo, localKey));
+  await mkdir(withPhoto ? join(root, 'files', mediaName.slice(0, 2)) : join(root, 'files'), { recursive: true });
+  if (withPhoto) await writeFile(join(root, 'files', mediaName.slice(0, 2), mediaName), await sealMedia(photo, localKey));
 
   const locator = new ProtoWriter().bytes(1, randomBytes(64)).uint(3, photo.length).bytes(9, localKey).bytes(10, hash);
   const pointer = new ProtoWriter().string(4, 'image/jpeg').message(13, locator);
@@ -61,13 +64,13 @@ export async function writeSignalBackup(folder: string, friendName: string, mess
     frame(2, new ProtoWriter().uint(1, STRANGER_ID).message(2, contact(0x33, 'Someone Else', 962790000002))),
     frame(3, new ProtoWriter().uint(1, FRIEND_CHAT_ID).uint(2, FRIEND_ID).uint(10, 1)),
     ...messages,
-    frame(4, photoMessage),
+    ...(withPhoto ? [frame(4, photoMessage)] : []),
   ];
 
   const backupKey = await deriveBackupKey(TEST_RECOVERY_KEY);
   const backupId = await deriveBackupId(backupKey, new Uint8Array(16).fill(0x11));
   await writeFile(join(snapshot, 'metadata'), await writeMetadata(backupKey, backupId));
   await writeFile(join(snapshot, 'main'), await sealMain({ info, frames }, await deriveMessageKeys(backupKey, backupId)));
-  await writeFile(join(snapshot, 'files'), writeFilesList([mediaName]));
+  if (withPhoto) await writeFile(join(snapshot, 'files'), writeFilesList([mediaName]));
   return { frames, info };
 }

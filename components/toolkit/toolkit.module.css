@@ -734,6 +734,20 @@ button.mediaPlaceholder {
   color: var(--body);
 }
 
+.guidePhone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.guidePhone > span {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .guideWarnings {
   margin: 8px 0 0;
   padding-inline-start: 20px;
@@ -836,6 +850,7 @@ button.mediaPlaceholder {
   box-sizing: border-box;
 }
 
+.guidePhone button[aria-pressed='true'],
 .guideCommand button[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);

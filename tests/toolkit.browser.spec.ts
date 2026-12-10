@@ -58,6 +58,14 @@ test('Transition Tools renders cleanly in AR & EN with zero network uploads duri
   await guide.getByRole('button', { name: 'ماك ولينكس' }).click();
   await expect(guide.locator('pre')).toHaveText('npx -y tsx@4 scripts/signal-merge/index.ts');
 
+  // The same guide for an iPhone: same number of steps, its own buttons and warning
+  await expect(guide.getByRole('button', { name: 'Android', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await guide.getByRole('button', { name: 'iPhone', exact: true }).click();
+  await expect(guide.locator('ol > li')).toHaveCount(14);
+  await expect(guide).toContainText('لم نجرّب بعد الاستعادة على iPhone حقيقي');
+  await expect(guide).toContainText('«تسجيل بدون نقل»');
+  await expect(guide.locator('pre')).toHaveText('npx -y tsx@4 scripts/signal-merge/index.ts');
+
   // Export Signal JSON, kept for backups in the old format
   await page.getByText('نسختك بالصيغة القديمة').click();
   const [jsonDownload] = await Promise.all([
