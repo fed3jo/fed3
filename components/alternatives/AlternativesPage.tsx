@@ -129,6 +129,23 @@ export function AlternativesPage({ locale }: { locale: Locale }) {
             setActiveCriterion(first); updateUrl(app.id, id, undefined, first);
           }} onCriterionChange={id => { setActiveCriterion(id); updateUrl(app.id, openGroup, undefined, id); }} onSelect={choose} onShare={share} shareStatus={shareState} />
         </section>
+        <section className={styles.appCompareCallout} aria-labelledby="toolkit-callout-heading">
+          <div>
+            <p className={styles.eyebrow}><span />{locale === 'ar' ? 'أدوات محلية ١٠٠٪' : '100% local tools'}</p>
+            <h2 id="toolkit-callout-heading" style={{ margin: '0 0 8px', fontSize: 'clamp(22px, 2.4vw, 30px)', fontWeight: 500 }}>
+              {locale === 'ar' ? 'أدوات الانتقال: انقل محادثاتك ونظّف صورك محليًا' : 'Transition Tools: move your chats and clean your photos locally'}
+            </h2>
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.9, color: 'var(--body)', maxWidth: 620 }}>
+              {locale === 'ar'
+                ? 'انقل محادثاتك من واتساب إلى Signal، واحذف الموقع والبيانات المخفية من صورك. كل إشي بيشتغل على جهازك، وما بينرفع لأي خادم.'
+                : 'Move your chats from WhatsApp to Signal, and remove location and hidden data from your photos. Everything runs on your own device and nothing is uploaded.'}
+            </p>
+          </div>
+          <Link className={styles.primary} href={fed3.routes[locale].toolkit}>
+            <span>{locale === 'ar' ? 'افتح أدوات الانتقال' : 'Open Transition Tools'}</span>
+            <span aria-hidden="true">{locale === 'ar' ? '←' : '→'}</span>
+          </Link>
+        </section>
         <GameLauncher locale={locale} />
         <JourneyNavigation locale={locale} current="alternatives" currentHref="#catalog" />
       </div>

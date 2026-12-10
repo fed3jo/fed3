@@ -2,7 +2,7 @@ import type { Locale, Station } from './config';
 
 export type StationCopy = { eyebrow: string; heading: string; description: string; tags?: string[]; action?: string; note?: string; image: string };
 export type Messages = {
-  initiative: string; brand: string; nav: { alternatives: string; 'home-cloud': string; communities: string; about: string };
+  initiative: string; brand: string; nav: { alternatives: string; toolkit: string; 'home-cloud': string; communities: string; about: string };
   language: string; languageLabel: string; skip: string; menu: string; journey: string; scroll: string; stage: string;
   simplified: string; animated: string; loading: string; preparing: string; loadingCount: string; retry: string; loadError: string; stall: string; scriptError: string;
   footer: string; privacy: string; contact: string; top: string; home: string; pending: string; unavailable: string;
@@ -11,7 +11,7 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ar: {
     initiative: 'من مبادرة السيادة الرقمية', brand: 'Fed3 — مبادرة السيادة الرقمية',
-    nav: { alternatives: 'البدائل الرقمية', 'home-cloud': 'السحابة المحلية (Home-Cloud)', communities: 'المجتمعات الرقمية', about: 'عن المبادرة' },
+    nav: { alternatives: 'البدائل الرقمية', toolkit: 'أدوات الانتقال', 'home-cloud': 'السحابة المحلية (Home-Cloud)', communities: 'المجتمعات الرقمية', about: 'عن المبادرة' },
     language: 'English', languageLabel: 'Switch to English', skip: 'انتقل إلى المحتوى', menu: 'التنقّل', journey: 'رحلتك الرقمية',
     scroll: 'مرّر لتكتشف', stage: 'مشاهد الرحلة الرقمية', simplified: 'عرض الصفحة المبسّطة', animated: 'عرض الرحلة المتحركة',
     loading: 'نجهّز رحلتك الرقمية…', preparing: 'جارٍ تجهيز المشهد', loadingCount: 'صورة جاهزة', retry: 'إعادة المحاولة',
@@ -30,7 +30,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     initiative: 'A Digital Sovereignty Initiative', brand: 'Fed3 — Digital Sovereignty Initiative',
-    nav: { alternatives: 'Digital Alternatives', 'home-cloud': 'Local Cloud (Home-Cloud)', communities: 'Digital Communities', about: 'About' },
+    nav: { alternatives: 'Digital Alternatives', toolkit: 'Transition Tools', 'home-cloud': 'Local Cloud (Home-Cloud)', communities: 'Digital Communities', about: 'About' },
     language: 'العربية', languageLabel: 'التبديل إلى العربية', skip: 'Skip to content', menu: 'Navigation', journey: 'Your digital journey',
     scroll: 'Scroll to explore', stage: 'Digital journey scenes', simplified: 'View simplified page', animated: 'View animated journey',
     loading: 'Preparing your digital journey…', preparing: 'Preparing the scene', loadingCount: 'images ready', retry: 'Retry',

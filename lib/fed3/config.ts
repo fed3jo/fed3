@@ -16,8 +16,8 @@ export const fed3 = {
   decodeConcurrency: 2,
   scrollViewports: { desktop: 6, mobile: 7 },
   routes: {
-    ar: { home: '/ar/', alternatives: '/ar/alternatives/', 'home-cloud': '/ar/home-cloud/', communities: '/ar/communities/', about: '/ar/about/', privacy: '/ar/privacy/', contact: '/ar/contact/' },
-    en: { home: '/en/', alternatives: '/en/alternatives/', 'home-cloud': '/en/home-cloud/', communities: '/en/communities/', about: '/en/about/', privacy: '/en/privacy/', contact: '/en/contact/' },
+    ar: { home: '/ar/', alternatives: '/ar/alternatives/', toolkit: '/ar/toolkit/', 'home-cloud': '/ar/home-cloud/', communities: '/ar/communities/', about: '/ar/about/', privacy: '/ar/privacy/', contact: '/ar/contact/' },
+    en: { home: '/en/', alternatives: '/en/alternatives/', toolkit: '/en/toolkit/', 'home-cloud': '/en/home-cloud/', communities: '/en/communities/', about: '/en/about/', privacy: '/en/privacy/', contact: '/en/contact/' },
   },
 } as const;
 export const anchors = [1, 60, 120, 180, 240] as const;

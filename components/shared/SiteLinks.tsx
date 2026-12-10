@@ -6,6 +6,7 @@ import styles from './site-links.module.css';
 export function SiteLinks({ locale }: { locale: Locale }) {
   const m = messages[locale];
   return <nav className={styles.links} aria-label={locale === 'ar' ? 'عن الموقع والتواصل' : 'About the site and contact'}>
+    <Link href={fed3.routes[locale].toolkit}>{m.nav.toolkit}</Link>
     <Link href={fed3.routes[locale].about}>{m.nav.about}</Link>
     <Link href={fed3.routes[locale].privacy}>{m.privacy}</Link>
     <Link href={fed3.routes[locale].contact}>{m.contact}</Link>

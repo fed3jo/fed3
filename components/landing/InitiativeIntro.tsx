@@ -40,7 +40,7 @@ export function InitiativeIntro({ locale, messages, ready, explore, identity, vi
     <div className={styles.bottom}>
       <div className={styles.location}><i />{cloud ? ar ? 'المحطة الثانية / السحابة المحلية' : 'STATION TWO / LOCAL CLOUD' : alternatives ? ar ? 'المحطة الأولى / البدائل الرقمية' : 'STATION ONE / DIGITAL ALTERNATIVES' : ar ? 'من عمّان، الأردن' : 'FROM AMMAN, JORDAN'}</div>
       <p>{cloud ? ar ? 'جهاز عندكم. ملفات تجمعكم.' : 'Your hardware. Your shared workspace.' : alternatives ? ar ? 'تعرّف، قارن، ثم جرّب ما يناسبك.' : 'Explore, compare, then try what suits you.' : ar ? 'مبادرة من متطوعي برنامج اليافعين في مؤسسة رواد التنمية.' : 'An initiative by youth-program volunteers at Ruwwad Al Tanmeya.'}</p>
-      <span className={styles.edition} dir="ltr">{cloud ? 'FED3 · 02 / 03' : alternatives ? 'FED3 · 05 APPS' : 'FED3 · 01 / 03'}</span>
+      <span className={styles.edition} dir="ltr">{cloud ? 'FED3 · 02 / 04' : alternatives ? 'FED3 · 05 APPS' : 'FED3 · 01 / 04'}</span>
     </div>
   </section>;
 }

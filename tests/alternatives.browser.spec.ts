@@ -130,7 +130,7 @@ test('local floating navigation, single appearance and Lenis lifecycle work toge
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#alternatives-navigation')).toBeVisible();
   const stations = page.locator('#alternatives-navigation').getByRole('group', { name: 'محطات المبادرة' });
-  expect(await stations.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual(['/ar/alternatives/', '/ar/home-cloud/', '/ar/communities/']);
+  expect(await stations.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual(['/ar/alternatives/', '/ar/home-cloud/', '/ar/communities/', '/ar/toolkit/']);
   await expect(stations.locator('[aria-current="page"]')).toHaveAttribute('href', '/ar/alternatives/');
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();

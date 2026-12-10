@@ -8,18 +8,21 @@ import { InitiativeIntro } from './InitiativeIntro';
 import { InlineText, StationContent } from './StationContent';
 import { StationVideo } from './StationVideo';
 import { PrivacyFiles } from './PrivacyFiles';
+import { ToolsShowcase } from './ToolsShowcase';
 import { stationVideos } from '@/lib/fed3/videos';
 import { SmoothScrolling } from '@/components/alternatives/SmoothScrolling';
 import { initiativeEmail, initiativeMailto } from '@/lib/fed3/public-info';
 import styles from './landing.module.css';
 import videoStyles from './video-stations.module.css';
 
-const navStations = ['alternatives', 'home-cloud', 'communities'] as const;
+const videoStations = ['alternatives', 'home-cloud', 'communities'] as const;
+const navSections = [...videoStations, 'toolkit'] as const;
+type NavSection = (typeof navSections)[number];
 
 export function ScrollExperience({ locale, messages }: { locale: Locale; messages: Messages }) {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeStation, setActiveStation] = useState<(typeof navStations)[number]>();
+  const [activeStation, setActiveStation] = useState<NavSection>();
 
   useEffect(() => {
     let frame = 0;
@@ -27,7 +30,7 @@ export function ScrollExperience({ locale, messages }: { locale: Locale; message
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const readingLine = window.innerHeight / 3;
-        const current = navStations.find(station => {
+        const current = navSections.find(station => {
           const bounds = document.getElementById(station)?.getBoundingClientRect();
           return bounds && bounds.top <= readingLine && bounds.bottom > readingLine;
         });
@@ -44,7 +47,7 @@ export function ScrollExperience({ locale, messages }: { locale: Locale; message
       window.removeEventListener('resize', update);
     };
   }, []);
-  const navigate = (station: Station) => {
+  const navigate = (station: Station | NavSection) => {
     setMenu(false);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.fed3Lenis && !reduce) window.fed3Lenis.scrollTo(`#${station}`, { duration: 1.05 });
@@ -71,7 +74,7 @@ export function ScrollExperience({ locale, messages }: { locale: Locale; message
       </Link>
       <button className={styles.menuToggle} aria-expanded={menu} aria-controls="main-navigation" onClick={() => setMenu(!menu)} aria-label={messages.menu}><span /><span /></button>
       <nav id="main-navigation" className={`${styles.navigation} ${menu ? styles.menuOpen : ''}`} aria-label={messages.menu}>
-        {navStations.map((s, i) => <a key={s} href={`#${s}`} className={styles.navItem} aria-current={activeStation === s ? 'location' : undefined} onClick={e => { e.preventDefault(); navigate(s); }}>
+        {navSections.map((s, i) => <a key={s} href={`#${s}`} className={styles.navItem} aria-current={activeStation === s ? 'location' : undefined} onClick={e => { e.preventDefault(); navigate(s); }}>
           <span className={styles.navBadge} aria-hidden="true">0{i + 1}</span>
           <span className={styles.navLabel}><InlineText text={messages.nav[s]} /></span>
         </a>)}
@@ -85,10 +88,11 @@ export function ScrollExperience({ locale, messages }: { locale: Locale; message
     <main id="main">
       <InitiativeIntro locale={locale} messages={messages} ready={true} explore={station => navigate(station ?? 'alternatives')} />
       <section className={videoStyles.stations} aria-label={messages.journey}>
-        {navStations.map(station => <section key={station} id={station} className={videoStyles.station} aria-labelledby={`${station}-heading`}>
+        {videoStations.map(station => <section key={station} id={station} className={videoStyles.station} aria-labelledby={`${station}-heading`}>
           <StationVideo source={stationVideos[station]} locale={locale} title={messages.nav[station]} />
           <StationContent station={station} locale={locale} messages={messages} />
         </section>)}
+        <ToolsShowcase locale={locale} />
         <PrivacyFiles locale={locale} />
       </section>
     </main>
@@ -96,7 +100,7 @@ export function ScrollExperience({ locale, messages }: { locale: Locale; message
       <div className={styles.footerInvitation}><span>{locale === 'ar' ? 'ابدأ من هون' : 'MAKE IT YOURS'}</span><h2>{locale === 'ar' ? 'خلّي القرار بإيدك.' : 'Keep the choice yours.'}</h2><Link href={fed3.routes[locale].alternatives}>{messages.stations.alternatives.action}<span aria-hidden="true">↗</span></Link></div>
       <div className={styles.footerMain}><div><Link href={fed3.routes[locale].home} className={styles.footerBrand}><Image src="/fed3-logo.svg" width={53} height={34} alt="" /><bdi dir="ltr">Fed3</bdi></Link><p>{messages.initiative}</p></div><p className={styles.footerStatement}>{messages.footer}</p></div>
       <div className={styles.socialLinks}><span>{locale === 'ar' ? 'تواصل مع الفريق' : 'CONTACT THE TEAM'}</span><a href={initiativeMailto}><bdi dir="ltr">{initiativeEmail}</bdi><span aria-hidden="true">↗</span></a><Link href={fed3.routes[locale].contact}>{locale === 'ar' ? 'الاستفسارات وحالة التسجيل' : 'Enquiries and registration status'}</Link></div>
-      <div className={styles.footerBottom}><small><bdi>© {new Date().getFullYear()} Fed3.</bdi> {locale === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</small><nav aria-label={messages.menu}><Link href={fed3.routes[locale].about}>{messages.nav.about}</Link><Link href={fed3.routes[locale].privacy}>{messages.privacy}</Link><Link href={fed3.routes[locale].contact}>{messages.contact}</Link></nav><button onClick={backTop}>{messages.top}<span aria-hidden="true">↑</span></button></div>
+      <div className={styles.footerBottom}><small><bdi>© {new Date().getFullYear()} Fed3.</bdi> {locale === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</small><nav aria-label={messages.menu}><Link href={fed3.routes[locale].toolkit}>{messages.nav.toolkit}</Link><Link href={fed3.routes[locale].about}>{messages.nav.about}</Link><Link href={fed3.routes[locale].privacy}>{messages.privacy}</Link><Link href={fed3.routes[locale].contact}>{messages.contact}</Link></nav><button onClick={backTop}>{messages.top}<span aria-hidden="true">↑</span></button></div>
     </footer>
 
   </div>;

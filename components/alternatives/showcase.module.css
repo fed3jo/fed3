@@ -124,10 +124,14 @@
   .content{padding-inline:5%}
   .catalogHeading{margin-bottom:23px}
   .catalogHeading>h2{font-size:28px}
-  .appList{gap:7px;margin-bottom:17px}
-  .appList>button{flex:1;min-height:48px;padding:10px 7px;border-radius:16px}
-  .appList bdi{display:none}
-  .appList img{width:26px;height:26px}
+  /* Laid out like a phone's home screen: one tile and one name per app */
+  .appList{gap:16px 6px;margin-bottom:26px}
+  .appList>button{flex:0 0 clamp(60px,calc(20% - 5px),84px);flex-direction:column;justify-content:flex-start;gap:7px;min-height:0;padding:0;border:0;border-radius:16px;background:none}
+  .appList>button[aria-pressed=true]{background:none;box-shadow:none;transform:none}
+  .appList img{width:56px;height:56px;padding:12px;border:1px solid #06275917;border-radius:16px;background:#fffdf8;transition:border-color .2s ease,box-shadow .2s ease}
+  .appList>button[aria-pressed=true] img{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple),0 8px 18px #0627591a}
+  .appList bdi{max-width:100%;font-size:11px;line-height:1.35;letter-spacing:-.02em;text-align:center}
+  .appList>button[aria-pressed=true] bdi{color:var(--purple)}
   .controls{grid-template-columns:43px 1fr 43px;margin-bottom:15px}
   .controls>button{width:43px;height:43px;font-size:22px}
   .stage{gap:12px;padding-block:8px 16px;align-items:center}
@@ -157,6 +161,7 @@
   .footerTools>button{width:auto;margin:0;padding:0;border:0}
 }
 @media(max-width:380px){
+  .appList>button{flex-basis:calc(25% - 5px)}
   .centerWrapper{flex:0 0 calc(100% - 24px);max-width:calc(100% - 24px)}
   .sideCard{flex:0 0 52px;width:52px;padding:6px 2px}
   .sideVisual{min-height:80px}

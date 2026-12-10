@@ -73,3 +73,23 @@ for (const locale of ['ar', 'en']) {
     await expect(video).toHaveAttribute('src', '/videos/alternatives-hero-v1-360p.mp4');
   });
 }
+
+test('phone app picker shows separate tiles with full names and brings the chosen card into view', async ({ page }) => {
+  for (const width of [320, 360, 390, 590, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/ar/alternatives/', { waitUntil: 'networkidle' });
+    const picker = page.getByRole('group', { name: 'اختر تطبيقًا لعرضه' });
+    const problems = await picker.evaluate(list => {
+      const tiles = [...list.querySelectorAll('button')];
+      const boxes = tiles.map(tile => tile.querySelector('img')!.getBoundingClientRect());
+      const overlap = boxes.some((a, i) => boxes.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+      const cut = tiles.map(tile => tile.querySelector('bdi')!).filter(name => name.getClientRects().length === 0 || name.scrollWidth > name.parentElement!.clientWidth + 1).map(name => name.textContent);
+      return { overlap, cut, sideways: document.documentElement.scrollWidth > innerWidth };
+    });
+    expect(problems, `${width}px`).toEqual({ overlap: false, cut: [], sideways: false });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'عرض VSCodium', exact: true }).click();
+  await expect(page.locator('[data-app-showcase]')).toHaveAttribute('data-active-app', 'vscodium');
+  await expect(page.locator('[data-showcase-card]')).toBeInViewport({ ratio: 0.3 });
+});

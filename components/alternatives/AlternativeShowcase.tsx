@@ -17,6 +17,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
   const { appIntroductions, appStart, categories } = useCatalog();
   const ar = locale === 'ar';
   const root = useRef<HTMLDivElement>(null);
+  const viewer = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [activeGroup, setActiveGroup] = useState<CategoryGroupId>('all');
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -63,6 +64,17 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
     }
     setDirection(next >= index ? 1 : -1);
     onSelect(activeItems[(next + activeItems.length) % activeItems.length].id);
+  };
+
+  // On a phone the card sits below the app grid, so bring it up when it would open out of sight
+  const selectFromList = (next: number) => {
+    select(next);
+    const bounds = viewer.current?.getBoundingClientRect();
+    if (!bounds || bounds.top < window.innerHeight * .6) return;
+    const top = bounds.top + window.scrollY - 96;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.fed3Lenis && !reduce) window.fed3Lenis.scrollTo(top, { duration: 1.05 });
+    else window.scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
   };
 
   const chooseGroup = (groupId: CategoryGroupId) => {
@@ -160,7 +172,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
             key={item.id}
             aria-pressed={i === index}
             aria-label={`${ar ? 'عرض' : 'Show'} ${item.name}`}
-            onClick={() => select(i)}
+            onClick={() => selectFromList(i)}
           >
             <AppLogo name={item.name} size={27} />
             <bdi>{item.name}</bdi>
@@ -168,7 +180,7 @@ export function AlternativeShowcase({ locale, items, selectedId, onSelect, onCom
         ))}
       </div>
 
-      <div className={styles.viewer}>
+      <div ref={viewer} className={styles.viewer}>
         <div className={styles.controls}>
           <button type="button" aria-label={ar ? 'التطبيق السابق' : 'Previous app'} disabled={!hasNeighbors} onClick={() => select(index - 1)}>
             ←
