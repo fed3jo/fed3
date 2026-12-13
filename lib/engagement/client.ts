@@ -1,13 +1,20 @@
 'use client';
-export function metricsAllowed(){
-  if(typeof window==='undefined')return false;
-  if(navigator.doNotTrack==='1'||(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl)return false;
-  try{return localStorage.getItem('fed3:metrics-disabled')!=='1';}catch{return false;}
+// The explicit opt-out on the privacy page stops every measurement in this browser.
+export function metricsOptedOut(){
+  if(typeof window==='undefined')return true;
+  try{return localStorage.getItem('fed3:metrics-disabled')==='1';}catch{return true;}
 }
-async function post(path:string,data:unknown){if(!metricsAllowed())throw new Error('measurement_disabled');const r=await fetch(`/api/engagement/${path}/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true});if(!r.ok)throw new Error('measurement_unavailable');return r.json();}
+function browserSignalsOff(){return navigator.doNotTrack==='1'||Boolean((navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl);}
+// Download clicks are an anonymous per-app total (no IP, no visitor ID, nothing linked
+// across clicks), so they honor only the explicit opt-out. Brave and similar browsers send
+// GPC by default; gating on it hid most of the audience. Game attempts carry a tab-scoped
+// ID and ticket, so they also honor DNT and GPC.
+export function metricsAllowed(){return !metricsOptedOut()&&!browserSignalsOff();}
+export function downloadMetricsAllowed(){return !metricsOptedOut();}
+async function post(path:string,data:unknown,allowed=metricsAllowed){if(!allowed())throw new Error('measurement_disabled');const r=await fetch(`/api/engagement/${path}/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true});if(!r.ok)throw new Error('measurement_unavailable');return r.json();}
 export function recordDownload(app:string,platform='general'){
-  if(!metricsAllowed())return;
-  void post('download',{id:crypto.randomUUID(),app,platform}).catch(()=>undefined);
+  if(!downloadMetricsAllowed())return;
+  void post('download',{id:crypto.randomUUID(),app,platform},downloadMetricsAllowed).catch(()=>undefined);
 }
 type Attempt={id:string;token?:string;expires:number;stage:number;done:boolean};
 // A tab-scoped attempt, independent of the local gameplay save. It expires in 24h.

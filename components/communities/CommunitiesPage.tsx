@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AlternativesHeader } from '@/components/alternatives/AlternativesHeader';
 import { DirectionalArrow } from '@/components/alternatives/DirectionalArrow';
+import { DownloadLink } from '@/components/engagement/DownloadLink';
 import shared from '@/components/alternatives/alternatives.module.css';
 import { StationVideo } from '@/components/landing/StationVideo';
 import { FeatureIcon } from '@/components/shared/FeatureIcon';
@@ -144,9 +145,9 @@ export function CommunitiesPage({ locale }: { locale: Locale }) {
               <a href={initiativeSignalGroupUrl} target="_blank" rel="noopener noreferrer" className={styles.liveJoinBtn}>
                 {c.liveSignal.cta} <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://signal.org/download/" target="_blank" rel="noopener noreferrer" className={styles.liveDownloadLink}>
+              <DownloadLink appId="signal" href="https://signal.org/download/" target="_blank" rel="noopener noreferrer" className={styles.liveDownloadLink}>
                 {c.liveSignal.downloadHint} <span aria-hidden="true">↗</span>
-              </a>
+              </DownloadLink>
             </div>
           </div>
           <div className={styles.liveSignalSteps}>

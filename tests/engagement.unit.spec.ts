@@ -27,6 +27,16 @@ test('game client serializes stage receipts, counts a completion once and honors
   const before=requests.length;local.set('fed3:metrics-disabled','1');game.start(0);game.observe(3,true);await Promise.resolve();expect(requests.length).toBe(before);
  }finally{for(const name of names){const descriptor=previous[name];if(descriptor)Object.defineProperty(globalThis,name,descriptor);else Reflect.deleteProperty(globalThis,name);}}
 });
+test('download clicks count despite DNT/GPC but honor the explicit opt-out; games honor GPC',async()=>{
+ const names=['window','localStorage','sessionStorage','navigator','fetch'] as const;const previous=Object.fromEntries(names.map(n=>[n,Object.getOwnPropertyDescriptor(globalThis,n)]));const local=new Map<string,string>();const storage=(data:Map<string,string>)=>({getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v)});const requests:{path:string;body:any}[]=[];
+ try{
+  Object.defineProperty(globalThis,'window',{configurable:true,value:{}});Object.defineProperty(globalThis,'navigator',{configurable:true,value:{doNotTrack:'1',globalPrivacyControl:true}});Object.defineProperty(globalThis,'localStorage',{configurable:true,value:storage(local)});Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:storage(new Map())});Object.defineProperty(globalThis,'fetch',{configurable:true,value:async(path:string,init:RequestInit)=>{requests.push({path,body:JSON.parse(String(init.body))});return Response.json({ok:true,token:'fixture-ticket'});}});
+  const {recordDownload,GameMeasurement}=await import('../lib/engagement/client');
+  recordDownload('brave');await expect.poll(()=>requests.length).toBe(1);expect(requests[0].path).toContain('/download/');expect(requests[0].body).toMatchObject({app:'brave',platform:'general'});
+  new GameMeasurement().start(0);await Promise.resolve();expect(requests).toHaveLength(1);
+  local.set('fed3:metrics-disabled','1');recordDownload('signal');await Promise.resolve();expect(requests).toHaveLength(1);
+ }finally{for(const name of names){const descriptor=previous[name];if(descriptor)Object.defineProperty(globalThis,name,descriptor);else Reflect.deleteProperty(globalThis,name);}}
+});
 test('database deduplicates downloads and completions, rejects incomplete games and keeps start cohorts',async()=>{
  const db=await database();try{
   const click=randomUUID();await event(db,click,'download',0,'signal','Android');expect((await event(db,click,'download',0,'signal','Android')).duplicate).toBe(true);await expect(event(db,click,'download',0,'brave','general')).rejects.toThrow(/event_conflict/);
